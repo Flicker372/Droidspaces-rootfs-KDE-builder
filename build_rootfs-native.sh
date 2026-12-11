@@ -10,9 +10,10 @@ ENABLE_binfmt="false"
 DESKTOP_AUTOSTART="false"
 ENABLE_nosnap="false"
 ENABLE_systemd257="false"
+ENABLE_cn_mirror="false"
 DISPLAY_BACKEND_INPUT="X11"
 # 解析输入参数 (-i 指定 Dockerfile，-v 指定版本号)
-while getopts "i:v:K:L:B:P:a:b:c:d:e:f:g:h:n:S:u:A:" opt; do
+while getopts "i:v:K:L:B:P:a:b:c:d:e:f:g:h:m:n:S:u:A:" opt; do
   case $opt in
     i) DOCKERFILE="$OPTARG" ;; # -i 参数赋值给 DOCKERFILE 变量
     v) VERSION="$OPTARG" ;;    # -v 参数赋值给 VERSION 变量
@@ -28,6 +29,7 @@ while getopts "i:v:K:L:B:P:a:b:c:d:e:f:g:h:n:S:u:A:" opt; do
     e) ENABLE_zip="$OPTARG" ;;
     f) ENABLE_docker="$OPTARG" ;;
     h) ENABLE_srf="$OPTARG" ;; # 输入法 fcitx5
+    m) ENABLE_cn_mirror="$OPTARG" ;; # 中国大陆镜像源 (USTC)
     n) ENABLE_nosnap="$OPTARG" ;; # Ubuntu nosnap
     S) ENABLE_systemd257="$OPTARG" ;; # systemd 257 旧内核兼容
     u) USERNAME="$OPTARG" ;; # 自定义用户名
@@ -56,6 +58,7 @@ if ! DISPLAY_BACKEND="$(display_backend_normalize "$DISPLAY_BACKEND_INPUT")"; th
   exit 1
 fi
 case "$DESKTOP_AUTOSTART" in true|false) ;; *) echo "错误：-L 只支持 true 或 false。" >&2; exit 1 ;; esac
+case "$ENABLE_cn_mirror" in true|false) ;; *) echo "错误：-m 只支持 true 或 false。" >&2; exit 1 ;; esac
 case "$ENABLE_systemd257" in
   true)
     case "$DESKTOP" in
@@ -127,6 +130,7 @@ echo " 当前构建版本 : $VERSION"
 echo " 跨架构 : $ENABLE_binfmt"
 echo " 容器识别部分硬件和网络：$ENABLE_yj"
 echo " Ubuntu nosnap：$ENABLE_nosnap"
+echo " 中国大陆镜像源 (USTC)：$ENABLE_cn_mirror"
 echo " systemd 257 旧内核兼容：$ENABLE_systemd257"
 echo " 桌面：$DESKTOP"
 echo " 显示后端：$DISPLAY_BACKEND"
@@ -211,6 +215,7 @@ docker buildx build \
   --build-arg ENABLE_srf_ARG="$ENABLE_srf" \
   --build-arg ENABLE_nosnap_ARG="$ENABLE_nosnap" \
   --build-arg ENABLE_systemd257_ARG="$ENABLE_systemd257" \
+  --build-arg ENABLE_cn_mirror_ARG="$ENABLE_cn_mirror" \
   --build-arg ANLAND_RELEASE_REPOSITORY="$ANLAND_RELEASE_REPOSITORY" \
   --build-arg ANLAND_PACKAGE_REVISION="$ANLAND_PACKAGE_REVISION" \
   --build-arg USERNAME="$USERNAME" \

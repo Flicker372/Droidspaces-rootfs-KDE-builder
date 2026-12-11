@@ -14,6 +14,7 @@ ARG ENABLE_zip_ARG
 ARG ENABLE_docker_ARG
 ARG ENABLE_srf_ARG
 ARG ENABLE_systemd257_ARG
+ARG ENABLE_cn_mirror_ARG
 ARG USERNAME
 ARG ANLAND_RELEASE_REPOSITORY=Goldzxcbug/droidspaces-package
 ARG ANLAND_PACKAGE_REVISION=unknown
@@ -305,10 +306,18 @@ RUN if [ "$ENABLE_systemd257_ARG" = "true" ]; then \
         echo "--> [跳过] 未启用 systemd 257 旧内核兼容"; \
     fi
 
+# 编译完成前按需将默认官方软件源替换为中国大陆镜像源（中科大 USTC）。
+RUN if [ "$ENABLE_cn_mirror_ARG" = "true" ]; then \
+        bash /usr/local/sbin/configure-cn-mirror; \
+    else \
+        echo "--> [跳过] 未启用中国大陆镜像源"; \
+    fi
+
 # 彻底清理 pacman 缓存
 # 打包前删除仅用于构建的一次性脚本；TUI 和运行时脚本保留。
 RUN rm -f \
         /usr/local/sbin/configure-chrome \
+        /usr/local/sbin/configure-cn-mirror \
         /usr/local/sbin/configure-desktop \
         /usr/local/sbin/install-desktop \
         /usr/local/sbin/install-fcitx5 \

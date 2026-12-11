@@ -15,6 +15,7 @@ ARG ENABLE_docker_ARG
 ARG ENABLE_srf_ARG
 ARG ENABLE_nosnap_ARG
 ARG ENABLE_systemd257_ARG
+ARG ENABLE_cn_mirror_ARG
 ARG USERNAME
 ######################################################
 
@@ -344,10 +345,18 @@ RUN if [ "$ENABLE_systemd257_ARG" = "true" ]; then \
         echo "--> [跳过] 未启用 systemd 257 旧内核兼容"; \
     fi
 
+# 编译完成前按需将默认官方软件源替换为中国大陆镜像源（中科大 USTC）。
+RUN if [ "$ENABLE_cn_mirror_ARG" = "true" ]; then \
+        bash /usr/local/sbin/configure-cn-mirror; \
+    else \
+        echo "--> [跳过] 未启用中国大陆镜像源"; \
+    fi
+
 # 最终清理 APT 包管理器缓存，尽可能缩减镜像层体积
 # 打包前删除仅用于构建的一次性脚本；TUI 和运行时脚本保留。
 RUN rm -f \
         /usr/local/sbin/configure-chrome \
+        /usr/local/sbin/configure-cn-mirror \
         /usr/local/sbin/configure-desktop \
         /usr/local/sbin/install-desktop \
         /usr/local/sbin/install-fcitx5 \

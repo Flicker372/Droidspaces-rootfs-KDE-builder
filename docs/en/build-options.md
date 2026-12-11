@@ -40,6 +40,7 @@ Choose the target, desktop, display backend, and optional features on the GitHub
 | `display_backend` | `x11` / `anland-wayland` | Defaults to Wayland in the Chinese workflow and X11 in the English workflow; KDE on Fedora 45 and Arch and some other profiles force Wayland. |
 | `PulseAudio` | `socket` / `tcp` / `none`; default `socket` | X11 audio forwarding; Anland sets this to `none`. |
 | `enable_zh_tz` | `true` / `false` | Installs Chinese locale and Shanghai timezone; defaults differ by workflow. |
+| `enable_cn_mirror` | `true` / `false` | Replaces default official repositories with the USTC Mainland China mirror (`mirrors.ustc.edu.cn`) at the end of the build; enabled by default in the Chinese workflow, disabled in English. |
 | `enable_mesa` | `true` / `false`; default `true` | Adds Snapdragon GPU/Mesa support. |
 | `nosnap` | `true` / `false` | Ubuntu only: removes Snap and prevents APT from reinstalling it; defaults differ by workflow. |
 | `enable_systemd257` | `true` / `false`; default `false` | Tries the systemd 257 package family for old Android kernels; only `none` and standard `KDE` are supported. |

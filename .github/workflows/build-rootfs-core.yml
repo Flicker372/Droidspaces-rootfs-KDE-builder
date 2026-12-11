@@ -42,6 +42,10 @@ on:
       enable_systemd257:
         required: true
         type: boolean
+      enable_cn_mirror:
+        required: false
+        type: boolean
+        default: false
       enable_srf:
         required: true
         type: boolean
@@ -415,6 +419,7 @@ jobs:
             -e "${{ inputs.enable_zip }}" \
             -f "${{ inputs.enable_docker }}" \
             -h "${{ inputs.enable_srf }}" \
+            -m "${{ inputs.enable_cn_mirror }}" \
             -n "${{ inputs.nosnap }}" \
             -S "${{ inputs.enable_systemd257 }}" \
             -u "$CUSTOM_USERNAME"
@@ -466,6 +471,7 @@ jobs:
           WAYLAND_PACKAGE_REPOSITORY: ${{ inputs.wayland_package_repository }}
           PULSE_AUDIO: ${{ needs.setup.outputs.pulseaudio_effective }}
           ENABLE_NOSNAP: ${{ inputs.nosnap }}
+          ENABLE_CN_MIRROR: ${{ inputs.enable_cn_mirror }}
           ENABLE_SYSTEMD257: ${{ inputs.enable_systemd257 }}
           ENABLE_ZH_TZ: ${{ inputs.enable_zh_tz }}
           ENABLE_MESA: ${{ inputs.enable_mesa }}
@@ -493,6 +499,7 @@ jobs:
           - PulseAudio 音频转发：$PULSE_AUDIO
           - Anland 音频说明：Wayland 模式使用 Anland 应用内置音频，无需 PulseAudio
           - 移除 Ubuntu Snap：$ENABLE_NOSNAP
+          - 中国大陆镜像源 (USTC)：$ENABLE_CN_MIRROR
           - systemd 257 旧内核兼容：$ENABLE_SYSTEMD257
           - 使用中文并设置上海时区：$ENABLE_ZH_TZ
           - 高通骁龙 GPU 支持：$ENABLE_MESA
@@ -519,6 +526,7 @@ jobs:
           - PulseAudio Audio Forwarding: $PULSE_AUDIO
           - Anland audio note: Wayland mode uses the built-in Anland app audio, so PulseAudio is not needed
           - nosnap: $ENABLE_NOSNAP
+          - Mainland China mirror (USTC): $ENABLE_CN_MIRROR
           - systemd 257 old-kernel compatibility: $ENABLE_SYSTEMD257
           - Use Chinese as Primary Language: $ENABLE_ZH_TZ
           - Qualcomm Snapdragon GPU Support: $ENABLE_MESA

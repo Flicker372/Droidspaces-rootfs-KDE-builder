@@ -71,6 +71,11 @@ on:
         required: true
         type: boolean
         default: true
+      enable_cn_mirror:
+        description: 编译完成后将默认软件源切换为中国大陆镜像源（中科大 USTC）
+        required: true
+        type: boolean
+        default: true
       enable_mesa:
         description: 开启高通骁龙 GPU 支持
         required: true
@@ -139,6 +144,7 @@ jobs:
       display_backend: ${{ inputs.display_backend }}
       PulseAudio: ${{ inputs.PulseAudio }}
       enable_zh_tz: ${{ inputs.enable_zh_tz }}
+      enable_cn_mirror: ${{ inputs.enable_cn_mirror }}
       enable_mesa: ${{ inputs.enable_mesa }}
       nosnap: ${{ inputs.nosnap }}
       enable_systemd257: ${{ inputs.enable_systemd257 }}

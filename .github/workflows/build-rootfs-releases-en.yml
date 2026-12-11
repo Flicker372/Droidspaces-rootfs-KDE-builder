@@ -71,6 +71,11 @@ on:
         required: true
         type: boolean
         default: false
+      enable_cn_mirror:
+        description: Replace default software repositories with Mainland China mirror (USTC) at end of build
+        required: true
+        type: boolean
+        default: false
       enable_mesa:
         description: Enable Qualcomm Snapdragon GPU support
         required: true
@@ -139,6 +144,7 @@ jobs:
       display_backend: ${{ inputs.display_backend }}
       PulseAudio: ${{ inputs.PulseAudio }}
       enable_zh_tz: ${{ inputs.enable_zh_tz }}
+      enable_cn_mirror: ${{ inputs.enable_cn_mirror }}
       enable_mesa: ${{ inputs.enable_mesa }}
       nosnap: ${{ inputs.nosnap }}
       enable_systemd257: ${{ inputs.enable_systemd257 }}
