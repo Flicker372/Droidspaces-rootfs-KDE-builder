@@ -43,6 +43,7 @@ Choose the target, desktop, display backend, and optional features on the GitHub
 | `enable_mesa` | `true` / `false`; default `true` | Adds Snapdragon GPU/Mesa support. |
 | `nosnap` | `true` / `false` | Ubuntu only: removes Snap and prevents APT from reinstalling it; defaults differ by workflow. |
 | `enable_systemd257` | `true` / `false`; default `false` | Tries the systemd 257 package family for old Android kernels; only `none` and standard `KDE` are supported. |
+| `enable_polkit_setuid` | `true` / `false`; default `false` | Disables `polkit-agent-helper.socket` and sets `polkit-agent-helper-1` setuid via `dpkg-statoverride` on Ubuntu 26.04 (`polkitd 127`) for old kernels without `pidfd`. |
 | `enable_srf` | `true` / `false` | Installs Fcitx5; enabled by default in the Chinese workflow, disabled in English. |
 | `enable_binfmt` | `true` / `false`; default `false` | Adds binfmt cross-architecture support; not recommended for Arch. |
 | `enable_yj` | `true` / `false`; default `true` | Improves NAT and Android/Droidspaces hardware recognition. |

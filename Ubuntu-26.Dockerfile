@@ -15,6 +15,7 @@ ARG ENABLE_srf_ARG
 ARG DISPLAY_BACKEND
 ARG ENABLE_nosnap_ARG
 ARG ENABLE_systemd257_ARG
+ARG ENABLE_polkit_setuid_ARG
 ARG USERNAME
 ARG ANLAND_RELEASE_REPOSITORY=Goldzxcbug/droidspaces-package
 ARG ANLAND_PACKAGE_REVISION=unknown
@@ -294,6 +295,20 @@ if [ -f /etc/logrotate.conf ]; then
     if ! grep -q "maxsize 50M" /etc/logrotate.conf; then
         echo "maxsize 50M" >> /etc/logrotate.conf
     fi
+fi
+
+# polkitd 127 默认改用 polkit-agent-helper.socket（依赖 pidfd），在旧 Android 内核或容器沙箱下
+# 会直接认证失败；按需跳过该 socket 并通过 dpkg-statoverride 固定 setuid helper 权限。
+if [ "$ENABLE_polkit_setuid_ARG" = "true" ]; then
+    if [ -f "$GUEST_SYSTEMD_PATH/polkit-agent-helper.socket" ] || [ -f /usr/lib/systemd/system/polkit-agent-helper.socket ]; then
+        mkdir -p /etc/systemd/system/polkit-agent-helper.socket.d
+        printf "[Unit]\nConditionPathExists=!/etc/droidspaces\n" > /etc/systemd/system/polkit-agent-helper.socket.d/99-droidspaces-fix.conf
+    fi
+    if [ -f /usr/lib/polkit-1/polkit-agent-helper-1 ]; then
+        dpkg-statoverride --update --add root root 4755 /usr/lib/polkit-1/polkit-agent-helper-1
+    fi
+else
+    echo "--> [跳过] 未启用 Polkit setuid 回退"
 fi
 
 echo "Post-extraction fixes applied on $(date)" > /etc/droidspaces

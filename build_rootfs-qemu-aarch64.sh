@@ -12,9 +12,10 @@ ENABLE_binfmt="false"
 DESKTOP_AUTOSTART="false"
 ENABLE_nosnap="false"
 ENABLE_systemd257="false"
+ENABLE_polkit_setuid="false"
 DISPLAY_BACKEND_INPUT="X11"
 # 解析输入参数 (-i 指定 Dockerfile，-v 指定版本号)
-while getopts "i:v:K:L:B:P:a:b:c:d:e:f:g:h:n:S:u:A:" opt; do
+while getopts "i:v:K:L:B:P:a:b:c:d:e:f:g:h:n:p:S:u:A:" opt; do
   case $opt in
     i) DOCKERFILE="$OPTARG" ;; 
     v) VERSION="$OPTARG" ;;    
@@ -31,6 +32,7 @@ while getopts "i:v:K:L:B:P:a:b:c:d:e:f:g:h:n:S:u:A:" opt; do
     f) ENABLE_docker="$OPTARG" ;;
     h) ENABLE_srf="$OPTARG" ;; 
     n) ENABLE_nosnap="$OPTARG" ;;
+    p) ENABLE_polkit_setuid="$OPTARG" ;; # Polkit setuid 旧内核兼容
     S) ENABLE_systemd257="$OPTARG" ;; # systemd 257 旧内核兼容
     u) USERNAME="$OPTARG" ;; 
     A) LEGACY_ANLAND_INPUT="$OPTARG" ;; # 兼容旧参数
@@ -58,6 +60,7 @@ if ! DISPLAY_BACKEND="$(display_backend_normalize "$DISPLAY_BACKEND_INPUT")"; th
   exit 1
 fi
 case "$DESKTOP_AUTOSTART" in true|false) ;; *) echo "错误：-L 只支持 true 或 false。" >&2; exit 1 ;; esac
+case "$ENABLE_polkit_setuid" in true|false) ;; *) echo "错误：-p 只支持 true 或 false。" >&2; exit 1 ;; esac
 case "$ENABLE_systemd257" in
   true)
     case "$DESKTOP" in
@@ -130,6 +133,7 @@ echo " 目标构建平台 : $PLATFORM"
 echo " 跨架构 : $ENABLE_binfmt"
 echo " 容器识别部分硬件和网络：$ENABLE_yj"
 echo " Ubuntu nosnap：$ENABLE_nosnap"
+echo " Polkit setuid 旧内核兼容：$ENABLE_polkit_setuid"
 echo " systemd 257 旧内核兼容：$ENABLE_systemd257"
 echo " 桌面：$DESKTOP"
 echo " 显示后端：$DISPLAY_BACKEND"
@@ -211,6 +215,7 @@ docker buildx build \
   --build-arg ENABLE_srf_ARG="$ENABLE_srf" \
   --build-arg ENABLE_nosnap_ARG="$ENABLE_nosnap" \
   --build-arg ENABLE_systemd257_ARG="$ENABLE_systemd257" \
+  --build-arg ENABLE_polkit_setuid_ARG="$ENABLE_polkit_setuid" \
   --build-arg ANLAND_RELEASE_REPOSITORY="$ANLAND_RELEASE_REPOSITORY" \
   --build-arg ANLAND_PACKAGE_REVISION="$ANLAND_PACKAGE_REVISION" \
   --build-arg USERNAME="$USERNAME" \
