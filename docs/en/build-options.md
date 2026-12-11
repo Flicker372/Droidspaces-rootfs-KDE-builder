@@ -50,6 +50,7 @@ Choose the target, desktop, display backend, and optional features on the GitHub
 | `enable_kfgj` | `true` / `false`; default `false` | Installs development tools such as compilers, CMake, and Python. |
 | `enable_zip` | `true` / `false`; default `true` | Installs common compression tools. |
 | `enable_docker` | `true` / `false`; default `false` | Installs Docker packages in the RootFS. |
+| `enable_steam` | `true` / `false`; default `false` | Installs the native ARM64 Steam client binary only (Public Beta), runtime dependencies, and a start menu entry with icon (without Proton or Steam Linux Runtime). |
 | `wayland_package_repository` | Public `owner/repository`; default `Goldzxcbug/droidspaces-package` | Selects the source for prebuilt Anland package Releases. |
 
 For exact defaults, see `.github/workflows/build-rootfs-releases-en.yml` and `build-rootfs-releases.yml`. `enable_systemd257` is experimental and adds build time. Systems already at systemd 257 or older skip installation; details are in the [script guide](../../scripts/README_english.md).

@@ -64,6 +64,10 @@ on:
       enable_docker:
         required: true
         type: boolean
+      enable_steam:
+        required: false
+        type: boolean
+        default: false
       wayland_package_repository:
         required: false
         type: string
@@ -421,6 +425,7 @@ jobs:
             -h "${{ inputs.enable_srf }}" \
             -m "${{ inputs.enable_cn_mirror }}" \
             -n "${{ inputs.nosnap }}" \
+            -s "${{ inputs.enable_steam }}" \
             -S "${{ inputs.enable_systemd257 }}" \
             -u "$CUSTOM_USERNAME"
 
@@ -481,6 +486,7 @@ jobs:
           ENABLE_DEV_TOOLS: ${{ inputs.enable_kfgj }}
           ENABLE_COMPRESSION: ${{ inputs.enable_zip }}
           ENABLE_DOCKER: ${{ inputs.enable_docker }}
+          ENABLE_STEAM: ${{ inputs.enable_steam }}
         run: |
           set -euo pipefail
           if [ "$UI_LANGUAGE" = zh ]; then
@@ -509,6 +515,7 @@ jobs:
           - 开发工具：$ENABLE_DEV_TOOLS
           - 压缩工具：$ENABLE_COMPRESSION
           - Docker：$ENABLE_DOCKER
+          - Steam 客户端本体：$ENABLE_STEAM
           EOF
           else
             cat > release-notes.md <<EOF
@@ -536,6 +543,7 @@ jobs:
           - Development Tools Integration: $ENABLE_DEV_TOOLS
           - Compression Tools Integration: $ENABLE_COMPRESSION
           - Docker Integration: $ENABLE_DOCKER
+          - Steam Client (ARM64 Beta): $ENABLE_STEAM
           EOF
           fi
 

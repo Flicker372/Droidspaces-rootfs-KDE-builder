@@ -121,6 +121,11 @@ on:
         required: true
         type: boolean
         default: false
+      enable_steam:
+        description: Install native ARM64 Steam client (Public Beta, client only)
+        required: false
+        type: boolean
+        default: false
       wayland_package_repository:
         description: Wayland package repository (public owner/repository)
         required: true
@@ -154,4 +159,5 @@ jobs:
       enable_kfgj: ${{ inputs.enable_kfgj }}
       enable_zip: ${{ inputs.enable_zip }}
       enable_docker: ${{ inputs.enable_docker }}
+      enable_steam: ${{ inputs.enable_steam }}
       wayland_package_repository: ${{ inputs.wayland_package_repository }}
