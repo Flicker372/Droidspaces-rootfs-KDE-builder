@@ -137,6 +137,34 @@ EOF
     chmod 0644 "$service_file"
 }
 
+configure_ubuntu_gsettings_defaults() {
+    local schemas="$rootfs/usr/share/glib-2.0/schemas"
+    local compiler=""
+    local candidate
+
+    [[ "${ID:-}" == ubuntu ]] || return 0
+    [[ -f "$schemas/org.gnome.desktop.wm.preferences.gschema.xml" ]] || return 0
+
+    cat > "$schemas/99-droidspaces-wm-buttons.gschema.override" <<'EOF'
+[org.gnome.desktop.wm.preferences]
+button-layout=':minimize,maximize,close'
+EOF
+    chmod 0644 "$schemas/99-droidspaces-wm-buttons.gschema.override"
+
+    if command -v glib-compile-schemas >/dev/null 2>&1; then
+        compiler="$(command -v glib-compile-schemas)"
+    else
+        for candidate in /usr/lib/*/glib-2.0/glib-compile-schemas /usr/lib/glib-2.0/glib-compile-schemas; do
+            if [[ -x "$candidate" ]]; then
+                compiler="$candidate"
+                break
+            fi
+        done
+    fi
+    [[ -n "$compiler" ]] || { echo "找不到 glib-compile-schemas，无法编译 GSettings 覆盖配置：$schemas" >&2; return 1; }
+    "$compiler" "$schemas"
+}
+
 if [[ "$desktop" == anland-next ]]; then
     configure_anland_next_runtime
 fi
@@ -144,6 +172,8 @@ fi
 if [[ "$desktop" == kde || "$desktop" == kde-mobile ]]; then
     configure_kde_secret_service
 fi
+
+configure_ubuntu_gsettings_defaults
 
 if [[ "$desktop" == kde && ! -e "$rootfs/home/$username/.config/kwinrc" ]]; then
     install -d -m 0755 "$rootfs/home/$username/.config"
