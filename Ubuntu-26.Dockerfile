@@ -60,8 +60,10 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends \
     # 核心工具组件
     bash jq dialog util-linux coreutils diffutils file findutils grep sed gawk curl wget ca-certificates locales bash-completion udev dbus systemd-sysv systemd-resolved fastfetch \
-    # 用户请求的基础开发/编辑工具
-    git nano sudo \
+    # 用户请求的基础开发/编辑工具与常用 CLI
+    git nano vim sudo less htop btop tmux tree ncdu rsync strace manpages \
+    # 系统守护、压缩与硬件/磁盘基础工具
+    cron logrotate dosfstools zstd unrar pciutils lm-sensors lshw smartmontools \
     # 网络与 SSH 工具
     openssh-server net-tools iptables iputils-ping iproute2 dnsutils \
     # 用于系统监控的 procps 进程工具

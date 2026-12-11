@@ -59,7 +59,7 @@ install_apt() {
                 kimageformat-plugins plasma-browser-integration libcanberra-pulse gstreamer1.0-plugins-base gstreamer1.0-plugins-good sound-theme-freedesktop \
                 polkit-kde-agent-1 libpam-systemd libpam-modules libpam-kwallet5 language-pack-kde-zh-hans language-pack-zh-hans qt6-translations-l10n
             ;;
-        ubuntu:25.10|ubuntu:26.04)
+        ubuntu:25.10)
             apt-get install -y --no-install-recommends \
                 dbus-x11 x11-xserver-utils fonts-noto-cjk fonts-noto-color-emoji kde-plasma-desktop kubuntu-settings-desktop kubuntu-wallpapers \
                 pipewire pipewire-alsa pipewire-pulse wireplumber xdg-desktop-portal xdg-desktop-portal-kde powerdevil kscreen plasma-pa ark kwin-x11 upower konsole \
@@ -67,6 +67,20 @@ install_apt() {
                 kfind plasma-systemmonitor filelight glmark2 vkmark systemsettings kde-config-screenlocker kio-extras xdg-user-dirs dolphin-plugins ffmpegthumbs kdegraphics-thumbnailers \
                 kimageformat6-plugins plasma-browser-integration libcanberra-pulse gstreamer1.0-plugins-base gstreamer1.0-plugins-good sound-theme-freedesktop \
                 polkit-kde-agent-1 libpam-systemd libpam-modules libpam-kwallet5 kwallet6 kwalletmanager libqca-qt6-plugins pinentry-qt ksshaskpass plasma-session-x11 \
+                language-pack-kde-zh-hans language-pack-zh-hans qt6-translations-l10n
+            ;;
+        ubuntu:26.04)
+            apt-get install -y --no-install-recommends \
+                dbus-x11 x11-xserver-utils fonts-noto-cjk fonts-noto-color-emoji fonts-hack kde-plasma-desktop kubuntu-settings-desktop kubuntu-wallpapers \
+                pipewire pipewire-alsa pipewire-pulse wireplumber xdg-desktop-portal xdg-desktop-portal-kde xdg-desktop-portal-gtk powerdevil kscreen plasma-pa ark kwin-x11 upower konsole \
+                dolphin kate kinfocenter mesa-utils pulseaudio-utils vulkan-tools dbus-user-session aha clinfo dmidecode libdisplay-info-bin wayland-utils xserver-xorg \
+                kfind plasma-systemmonitor filelight glmark2 vkmark systemsettings kde-config-screenlocker kio-extras kio-admin xdg-user-dirs dolphin-plugins ffmpegthumbs kdegraphics-thumbnailers \
+                kimageformat6-plugins qt6-image-formats-plugins plasma-browser-integration libcanberra-pulse gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-plugins-bad gstreamer1.0-libav ffmpeg sound-theme-freedesktop \
+                polkit-kde-agent-1 policykit-desktop-privileges libpam-systemd libpam-modules libpam-kwallet5 kwallet6 kwalletmanager libqca-qt6-plugins pinentry-qt ksshaskpass plasma-session-x11 \
+                kde-spectacle kcalc gwenview kde-config-cron partitionmanager plasma-disks kmenuedit khelpcenter ksystemlog kcharselect kcolorchooser kruler kolourpaint haruna elisa \
+                breeze-gtk-theme kde-config-gtk-style plasma-discover plasma-discover-notifier plasma-discover-backend-flatpak flatpak \
+                plasma-widgets-addons plasma-runners-addons plasma-wallpapers-addons plasma-dataengines-addons plasma-vault kde-inotify-survey \
+                kdenetwork-filesharing samba-common-bin smbclient libnotify-bin at-spi2-core \
                 language-pack-kde-zh-hans language-pack-zh-hans qt6-translations-l10n
             ;;
         *)
