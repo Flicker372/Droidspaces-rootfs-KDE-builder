@@ -60,7 +60,8 @@ install_apt() {
                 systemsettings plasma-systemmonitor kde-config-screenlocker kio-extras xdg-user-dirs \
                 dolphin-plugins ffmpegthumbs kdegraphics-thumbnailers kimageformat6-plugins plasma-settings angelfish \
                 gstreamer1.0-plugins-base gstreamer1.0-plugins-good sound-theme-freedesktop libcanberra-pulse \
-                polkit-kde-agent-1 libpam-systemd libpam-modules libpam-kwallet5 qml6-module-org-kde-kirigami qml6-module-qtquick-controls \
+                polkit-kde-agent-1 libpam-systemd libpam-modules libpam-kwallet5 kwallet6 kwalletmanager libqca-qt6-plugins pinentry-qt \
+                qml6-module-org-kde-kirigami qml6-module-qtquick-controls \
                 qml6-module-qtquick-layouts qml6-module-qtquick-templates language-pack-kde-zh-hans language-pack-zh-hans qt6-translations-l10n
             apt-get purge -y --auto-remove modemmanager || true
             ;;

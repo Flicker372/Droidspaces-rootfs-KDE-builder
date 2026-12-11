@@ -119,8 +119,30 @@ if [[ "$desktop" != none ]]; then
     ROOTFS_DIR="$rootfs" DROIDSPACES_DESKTOP="$desktop" "$profile" configure-environment "$backend"
 fi
 
+configure_kde_secret_service() {
+    local service_file="$rootfs/usr/local/share/dbus-1/services/org.freedesktop.secrets.service"
+
+    # KDE Frameworks 6.14+ 将存储拆分为 ksecretd，Ubuntu 26.04 的 kwallet6 包
+    # 未提供 org.freedesktop.secrets 的 D-Bus 激活文件（通常依赖 SDDM 的 pam_kwallet5 拉起）。
+    # 容器无 SDDM 密码登录，在 /usr/local/share 下补充按需激活入口且避免与 dpkg 冲突。
+    [[ -x "$rootfs/usr/bin/ksecretd" ]] || return 0
+    [[ ! -e "$rootfs/usr/share/dbus-1/services/org.freedesktop.secrets.service" ]] || return 0
+
+    install -d -m 0755 "$(dirname "$service_file")"
+    cat > "$service_file" <<'EOF'
+[D-BUS Service]
+Name=org.freedesktop.secrets
+Exec=/usr/bin/ksecretd
+EOF
+    chmod 0644 "$service_file"
+}
+
 if [[ "$desktop" == anland-next ]]; then
     configure_anland_next_runtime
+fi
+
+if [[ "$desktop" == kde || "$desktop" == kde-mobile ]]; then
+    configure_kde_secret_service
 fi
 
 if [[ "$desktop" == kde && ! -e "$rootfs/home/$username/.config/kwinrc" ]]; then
