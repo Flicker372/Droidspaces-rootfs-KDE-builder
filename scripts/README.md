@@ -13,6 +13,7 @@
 | `configure-desktop.sh` | RootFS 构建环境 | 写入桌面/显示后端配置，调用 profile 环境配置并按需安装统一自启动服务。 |
 | `configure-chrome.sh` | RootFS 构建环境 | 在所有支持 Chrome 的镜像中安装 Chrome；Anland Wayland 镜像额外配置硬件加速启动参数和桌面入口。 |
 | `install-media-decode.sh` | RootFS 构建环境 / 容器 | 从 `Flicker372/droidspaces-media-decode` Release 下载并校验安装 `msm_drm_drv_video.so`。 |
+| `install-steam.sh` | RootFS 构建环境 / 容器 | 安装原生 ARM64 Steam 客户端本体（Public Beta）、`libvpx` 软链接及带图标的开始菜单项。 |
 | `start-desktop-session.sh` | Linux 容器 | 根据 `/etc/droidspaces-desktop.conf` 启动实际桌面会话。 |
 | `install-anland-desktop.sh` | RootFS 构建环境 | 根据桌面 slug 分发到 KDE、GNOME、Niri、Hyprland、Mango、Denial 或 Anland Next 安装器。 |
 | `lib/anland-build.sh` | RootFS 构建宿主 | 为 native/QEMU 构建统一解析 Anland 包族、Release tag 和 revision。 |

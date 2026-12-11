@@ -83,6 +83,7 @@ jobs:
       enable_kfgj: false
       enable_zip: true
       enable_docker: false
+      enable_steam: false
       wayland_package_repository: Goldzxcbug/droidspaces-package
       build_id: ${{ needs.prepare.outputs.build_id }}
       asset_variant: zh
@@ -112,6 +113,7 @@ jobs:
       enable_kfgj: false
       enable_zip: true
       enable_docker: false
+      enable_steam: false
       wayland_package_repository: Goldzxcbug/droidspaces-package
       build_id: ${{ needs.prepare.outputs.build_id }}
       asset_variant: en

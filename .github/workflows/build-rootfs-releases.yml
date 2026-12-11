@@ -121,6 +121,11 @@ on:
         required: true
         type: boolean
         default: false
+      enable_steam:
+        description: 安装原生 ARM64 Steam 客户端本体（Public Beta）
+        required: false
+        type: boolean
+        default: false
       wayland_package_repository:
         description: Wayland 软件包仓库（公开的 owner/repository）
         required: true
@@ -154,4 +159,5 @@ jobs:
       enable_kfgj: ${{ inputs.enable_kfgj }}
       enable_zip: ${{ inputs.enable_zip }}
       enable_docker: ${{ inputs.enable_docker }}
+      enable_steam: ${{ inputs.enable_steam }}
       wayland_package_repository: ${{ inputs.wayland_package_repository }}

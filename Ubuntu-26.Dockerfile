@@ -16,6 +16,7 @@ ARG DISPLAY_BACKEND
 ARG ENABLE_nosnap_ARG
 ARG ENABLE_systemd257_ARG
 ARG ENABLE_cn_mirror_ARG
+ARG ENABLE_steam_ARG
 ARG USERNAME
 ARG ANLAND_RELEASE_REPOSITORY=Goldzxcbug/droidspaces-package
 ARG ANLAND_PACKAGE_REVISION=unknown
@@ -335,6 +336,13 @@ RUN if [ "$ENABLE_systemd257_ARG" = "true" ]; then \
         bash /usr/local/sbin/systemd257; \
     else \
         echo "--> [跳过] 未启用 systemd 257 旧内核兼容"; \
+    fi
+
+# 按需安装原生 ARM64 Steam 客户端本体（Public Beta）与开始菜单入口。
+RUN if [ "$ENABLE_steam_ARG" = "true" ]; then \
+        /usr/local/sbin/install-steam --user "${USERNAME}"; \
+    else \
+        echo "--> [跳过] 未启用 Steam 安装"; \
     fi
 
 # 编译完成前按需将默认官方软件源替换为中国大陆镜像源（中科大 USTC）。
