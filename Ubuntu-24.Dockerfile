@@ -147,7 +147,8 @@ EOF
 EOF_RUN
 
 RUN if [ "$ENABLE_mesa_ARG" = "true" ]; then \
-        /usr/local/sbin/install-mesa --1; \
+        /usr/local/sbin/install-mesa --mesa-only --1 && \
+        /usr/local/sbin/install-media-decode; \
     else \
         echo "--> [跳过] 未开启 Mesa 驱动安装"; \
     fi

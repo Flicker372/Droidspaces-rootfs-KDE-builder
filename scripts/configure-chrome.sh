@@ -222,14 +222,14 @@ fetch_source() {
     printf '%s  %s\n' "$digest" "$output" | sha256sum --check --status ||
         fail "Source checksum mismatch: $url"
 }
-media_source="https://raw.githubusercontent.com/Goldzxcbug/droidspaces-media-decode/a4dd277f450eef75331692cc85efa1d492b9f529/vaapi-driver/gbm-compat"
+media_source="https://raw.githubusercontent.com/Flicker372/droidspaces-media-decode/4a03c798b22e83fd529a2f6eaf57941a1867164b/vaapi-driver/gbm-compat"
 fetch_source "$media_source/Makefile" \
     eaa5f8da48d18e0adaedee95da9608a5ab51e5ccc405655ea9738276ede15899 "$source_dir/Makefile"
 fetch_source "$media_source/gbm_compat.c" \
     1a19697d79108e6778e80d4df315387da8698b813a3fc78a2ffb1dc929e73797 "$source_dir/gbm_compat.c"
 fetch_source "$media_source/probe_gbm_compat.c" \
     6a9ea8b4ed18707c7a524bc585bd65eb3322adb0d15fc3b4f7bed1b58ebaa61f "$source_dir/probe_gbm_compat.c"
-fetch_source "https://raw.githubusercontent.com/Goldzxcbug/droidspaces-media-decode/a4dd277f450eef75331692cc85efa1d492b9f529/LICENSE" \
+fetch_source "https://raw.githubusercontent.com/Flicker372/droidspaces-media-decode/4a03c798b22e83fd529a2f6eaf57941a1867164b/LICENSE" \
     3bba83949fe77be5ebcfec2043b1e11839e78254063e23a0c60725717846f612 "$source_dir/LICENSE"
 fetch_source "$media_source/tests/fake_gbm.c" \
     c9dbabbae3d51d6ba2c7328dcd1ee4fdfad94d4343338cb85eef3643a590cc9b "$source_dir/tests/fake_gbm.c"
